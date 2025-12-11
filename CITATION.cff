@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "Si utilizas esta ontología, por favor cita usando estos metadatos."
+title: "Ontomed-BVS: Ontología de la Biblioteca Virtual en Salud de Cuba"
+version: 1.0.0
+date-released: 2025-12-10
+url: "https://github.com/keilynrp/ontomed-bvs"
+repository-code: "https://github.com/keilynrp/ontomed-bvs"
+type: software
+keywords:
+  - ontology
+  - OWL
+  - health informatics
+  - linked data
+  - semantic web
+  - Cuba
+  - virtual health library
+authors:
+  - family-names: Rodríguez Perojo
+    given-names: Keilyn
+    orcid: "https://orcid.org/0000-0000-0000-0000"
+    affiliation: "Universidad Nacional Autónoma de México"
+    email: kibsb81@gmail.com
+contributors:
+  - family-names: Galina Russell
+    given-names: Isabel
+    role: advisor
+    affiliation: "Universidad Nacional Autónoma de México"
+license: CC-BY-4.0
+abstract: >
+  Ontología de dominio desarrollada en OWL 2 DL para representar recursos 
+  de información en salud y ciencias biomédicas en el contexto de la 
+  Biblioteca Virtual en Salud de Cuba (BVS Cuba). Integra vocabularios 
+  estándares internacionales (Dublin Core, FOAF, BIBO, VIVO, SKOS) con 
+  clases específicas del dominio cubano de salud. Incluye 50 entidades 
+  base con anotaciones bilingües (español/inglés), diseñada como framework 
+  extensible hasta 342 clases/propiedades.

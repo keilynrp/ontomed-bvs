@@ -1,0 +1,269 @@
+
+═══════════════════════════════════════════════════════════════════════════
+   GUÍA PASO A PASO: SUBIR ONTOMED-BVS A GITHUB
+═══════════════════════════════════════════════════════════════════════════
+
+PREREQUISITOS
+───────────────────────────────────────────────────────────────────────────
+
+1. Tener una cuenta de GitHub
+   → Crear en: https://github.com/signup
+
+2. Instalar Git en tu computadora
+   • Windows: https://git-scm.com/download/win
+   • Mac: brew install git
+   • Linux: sudo apt-get install git
+
+3. Configurar Git (primera vez)
+   git config --global user.name "Tu Nombre"
+   git config --global user.email "kibsb81@gmail.com"
+
+═══════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 1: SUBIR DESDE LÍNEA DE COMANDOS (Recomendado)
+───────────────────────────────────────────────────────────────────────────
+
+PASO 1: Crear repositorio en GitHub
+────────────────────────────────────────────────────────────────────────────
+
+1. Ir a: https://github.com/new
+2. Llenar:
+   • Repository name: ontomed-bvs
+   • Description: Ontología de la Biblioteca Virtual en Salud de Cuba
+   • Public ✓ (o Private si prefieres)
+   • NO inicializar con README (ya tenemos uno)
+3. Click "Create repository"
+
+PASO 2: Preparar archivos locales
+────────────────────────────────────────────────────────────────────────────
+
+1. Descargar carpeta ontomed_github de Claude:
+   → Ya está lista en /home/claude/ontomed_github/
+
+2. Copiar tus archivos OWL:
+   cp ontomed-bvs.owl ontomed_github/ontology/
+   cp ontomed-bvs.ttl ontomed_github/ontology/
+   cp ANEXO_3C_REFERENCIA.txt ontomed_github/docs/
+
+PASO 3: Inicializar Git e Subir
+────────────────────────────────────────────────────────────────────────────
+
+# Abrir terminal en la carpeta ontomed_github/
+
+# 1. Inicializar repositorio Git
+git init
+
+# 2. Añadir todos los archivos
+git add .
+
+# 3. Hacer primer commit
+git commit -m "feat: Initial release - Ontomed-BVS v1.0.0
+
+- Ontología base OWL 2 DL con 50 entidades
+- Anotaciones bilingües español/inglés
+- Documentación completa
+- Ejemplos y validación"
+
+# 4. Renombrar rama principal a 'main'
+git branch -M main
+
+# 5. Conectar con GitHub (REEMPLAZA 'keilynrp' con tu keilynrp de GitHub)
+git remote add origin https://github.com/keilynrp/ontomed-bvs.git
+
+# 6. Subir al repositorio
+git push -u origin main
+
+IMPORTANTE: GitHub te pedirá autenticación
+───────────────────────────────────────────────────────────────────────────
+• Si pide contraseña, usa un Personal Access Token, NO tu contraseña normal
+• Crear token en: https://github.com/settings/tokens
+  - Permisos necesarios: repo (todos los checks)
+  - Guardar el token ¡no lo volverás a ver!
+
+═══════════════════════════════════════════════════════════════════════════
+
+OPCIÓN 2: SUBIR DESDE INTERFAZ WEB DE GITHUB (Más Simple)
+───────────────────────────────────────────────────────────────────────────
+
+PASO 1: Crear repositorio (igual que Opción 1)
+
+PASO 2: Subir archivos por carpetas
+────────────────────────────────────────────────────────────────────────────
+
+1. En el repositorio nuevo, click "uploading an existing file"
+
+2. Arrastrar archivos por carpetas:
+   
+   Primera subida (raíz):
+   • README.md
+   • LICENSE
+   • CHANGELOG.md
+   • CITATION.cff
+   • .gitignore
+   
+   Segunda subida (crear carpeta "ontology"):
+   • Click "Create new file"
+   • En nombre poner: ontology/README.md
+   • Luego subir: ontomed-bvs.owl, ontomed-bvs.ttl
+   
+   Tercera subida (crear carpeta "docs"):
+   • Igual que anterior, crear docs/README.md
+   • Subir: ANEXO_3C_REFERENCIA.txt
+   
+   Cuarta subida (crear carpeta "examples"):
+   • Crear examples/README.md
+   • Subir ejemplos
+
+3. Cada subida hacer commit con mensaje descriptivo
+
+═══════════════════════════════════════════════════════════════════════════
+
+PASO 4: CONFIGURAR EL REPOSITORIO
+───────────────────────────────────────────────────────────────────────────
+
+1. Añadir Topics (etiquetas):
+   • Settings → About → Topics
+   • Añadir: ontology, owl, health-informatics, linked-data, 
+     semantic-web, cuba, bvs
+
+2. Añadir Description:
+   • Settings → About → Description
+   • "Ontología de la Biblioteca Virtual en Salud de Cuba (OWL 2 DL)"
+
+3. Añadir Website:
+   • Settings → About → Website
+   • http://datos.bvs.sld.cu/ontologia/
+
+4. Configurar GitHub Pages (opcional, para documentación):
+   • Settings → Pages
+   • Source: Deploy from branch
+   • Branch: main, /docs
+   • Save
+
+5. Crear Release v1.0.0:
+   • Releases → Create a new release
+   • Tag: v1.0.0
+   • Title: Ontomed-BVS v1.0.0 - Initial Release
+   • Description: copiar de CHANGELOG.md
+   • Attach files: ontomed-bvs.owl, ontomed-bvs.ttl
+   • Publish release
+
+═══════════════════════════════════════════════════════════════════════════
+
+PASO 5: PERSONALIZAR TU REPOSITORIO
+───────────────────────────────────────────────────────────────────────────
+
+IMPORTANTE: Antes de subir, BUSCAR Y REEMPLAZAR en todos los archivos:
+
+• "keilynrp" → tu-keilynrp-github
+• "kibsb81@gmail.com" → tu-email-real@dominio.com
+• "0000-0000-0000-0000" → tu-ORCID-real (si tienes)
+• Año 2025 → año actual si es diferente
+• Añadir DOI real cuando lo tengas
+
+Archivos a editar:
+✓ README.md (4 ocurrencias de "keilynrp")
+✓ CITATION.cff (email, ORCID)
+✓ docs/ANEXO_3C_REFERENCIA.txt (contacto)
+
+═══════════════════════════════════════════════════════════════════════════
+
+PASO 6: VERIFICAR QUE TODO ESTÁ BIEN
+───────────────────────────────────────────────────────────────────────────
+
+✓ README.md se ve bien en la página principal
+✓ LICENSE muestra CC BY 4.0
+✓ Archivos .owl y .ttl se pueden descargar
+✓ Links internos funcionan (click en cada uno)
+✓ Badges de versión/licencia aparecen
+✓ Topics configurados correctamente
+✓ Release v1.0.0 creado con archivos adjuntos
+
+═══════════════════════════════════════════════════════════════════════════
+
+PASO 7: COMPARTIR TU REPOSITORIO
+───────────────────────────────────────────────────────────────────────────
+
+1. Copiar URL del repositorio:
+   https://github.com/tu-keilynrp/ontomed-bvs
+
+2. Compartir en:
+   • Tu tesis doctoral (sección referencias)
+   • LinkedIn
+   • Twitter/X: "Publicada ontología Ontomed-BVS..."
+   • ResearchGate
+   • Academia.edu
+   • Grupos de Linked Data / Semantic Web
+
+3. Registrar en catálogos de ontologías:
+   • LOV (Linked Open Vocabularies): https://lov.linkeddata.es
+   • BioPortal: https://bioportal.bioontology.org
+   • AgroPortal: http://agroportal.lirmm.fr
+
+═══════════════════════════════════════════════════════════════════════════
+
+COMANDOS ÚTILES PARA EL FUTURO
+───────────────────────────────────────────────────────────────────────────
+
+# Ver estado de cambios
+git status
+
+# Ver historial de commits
+git log --oneline
+
+# Actualizar repositorio después de cambios
+git add .
+git commit -m "Descripción del cambio"
+git push
+
+# Crear nueva rama para experimentar
+git checkout -b feature/nueva-funcionalidad
+
+# Volver a rama principal
+git checkout main
+
+# Descargar cambios si trabajas desde múltiples computadoras
+git pull
+
+═══════════════════════════════════════════════════════════════════════════
+
+OBTENER DOI PARA TU REPOSITORIO (Opcional pero Recomendado)
+───────────────────────────────────────────────────────────────────────────
+
+1. Conectar GitHub con Zenodo:
+   • Ir a: https://zenodo.org/account/settings/github/
+   • Login con GitHub
+   • Activar toggle en repositorio ontomed-bvs
+
+2. Crear release en GitHub:
+   • Zenodo automáticamente asigna DOI
+
+3. Actualizar README.md con DOI badge:
+   [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.XXXXXX.svg)]
+   (https://doi.org/10.5281/zenodo.XXXXXX)
+
+4. Citar con DOI en tu tesis
+
+═══════════════════════════════════════════════════════════════════════════
+
+SOLUCIÓN DE PROBLEMAS COMUNES
+───────────────────────────────────────────────────────────────────────────
+
+Problema: "Permission denied (publickey)"
+Solución: Configura SSH key o usa HTTPS con token
+
+Problema: "Large files detected"
+Solución: Archivos OWL son pequeños, no debería pasar. Si pasa, 
+         usa Git LFS: git lfs install
+
+Problema: "Merge conflict"
+Solución: Si trabajas solo, hacer git pull antes de git push
+
+Problema: "Failed to push"
+Solución: Verificar que tienes permisos en el repo, verificar token
+
+═══════════════════════════════════════════════════════════════════════════
+
+¡LISTO! Tu ontología está ahora públicamente disponible en GitHub 🎉
+
+═══════════════════════════════════════════════════════════════════════════

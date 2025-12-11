@@ -1,0 +1,110 @@
+@prefix : <http://datos.bvs.sld.cu/ontologia/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
+@prefix vivo: <http://vivoweb.org/ontology/core#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@base <http://datos.bvs.sld.cu/ontologia/> .
+
+<http://datos.bvs.sld.cu/ontologia/> rdf:type owl:Ontology ;
+    rdfs:label "Ontomed - Ontología BVS Cuba"@es ,
+               "Ontomed - BVS Cuba Ontology"@en ;
+    dc:title "Ontología Ontomed-BVS"@es ;
+    dc:creator "Lic. Keilyn Rodríguez Perojo" ;
+    owl:versionInfo "1.0.0" .
+
+#################################################################
+#    Clases Principales
+#################################################################
+
+:Work rdf:type owl:Class ;
+    rdfs:label "Obra Original"@es , "Original Work"@en ;
+    rdfs:comment "Recurso que refleja la creación intelectual"@es ,
+                 "Resource that reflects intellectual creation"@en ;
+    rdfs:subClassOf <http://schema.org/CreativeWork> ,
+                    bibo:Document .
+
+:Person rdf:type owl:Class ;
+    rdfs:label "Persona"@es , "Person"@en ;
+    rdfs:subClassOf :Authority ,
+                    foaf:Person ,
+                    vivo:Person ;
+    owl:disjointWith :Organization .
+
+:Organization rdf:type owl:Class ;
+    rdfs:label "Institución"@es , "Organization"@en ;
+    rdfs:subClassOf :Authority ,
+                    foaf:Organization ,
+                    vivo:Organization .
+
+:Collection rdf:type owl:Class ;
+    rdfs:label "Colección"@es , "Collection"@en ;
+    rdfs:subClassOf dc:Collection .
+
+#################################################################
+#    Propiedades de Objeto
+#################################################################
+
+:hasAuthor rdf:type owl:ObjectProperty ;
+    rdfs:label "tiene autor"@es , "has author"@en ;
+    rdfs:domain :Work ;
+    rdfs:range :Person ;
+    rdfs:subPropertyOf dc:creator ;
+    owl:inverseOf :authorOf .
+
+:affiliatedWith rdf:type owl:ObjectProperty ;
+    rdfs:label "afiliado a"@es , "affiliated with"@en ;
+    rdfs:domain :Person ;
+    rdfs:range :Organization .
+
+:hasSubject rdf:type owl:ObjectProperty ;
+    rdfs:label "tiene materia"@es , "has subject"@en ;
+    rdfs:domain :Resource ;
+    rdfs:range :Classification ;
+    rdfs:subPropertyOf dc:subject .
+
+:isPartOf rdf:type owl:ObjectProperty , owl:TransitiveProperty ;
+    rdfs:label "es parte de"@es , "is part of"@en ;
+    rdfs:domain :Resource ;
+    rdfs:range :Collection ;
+    owl:inverseOf :hasPart .
+
+#################################################################
+#    Propiedades de Datos
+#################################################################
+
+:title rdf:type owl:DatatypeProperty ;
+    rdfs:label "título"@es , "title"@en ;
+    rdfs:domain :Resource ;
+    rdfs:range xsd:string ;
+    rdfs:subPropertyOf dc:title .
+
+:publicationDate rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "fecha de publicación"@es , "publication date"@en ;
+    rdfs:domain :Work ;
+    rdfs:range xsd:date ;
+    rdfs:subPropertyOf dc:issued .
+
+:doi rdf:type owl:DatatypeProperty , owl:FunctionalProperty ;
+    rdfs:label "DOI"@es , "DOI"@en ;
+    rdfs:subPropertyOf :identifier ,
+                       bibo:doi .
+
+#################################################################
+#    Restricciones
+#################################################################
+
+:Work rdfs:subClassOf 
+    [ rdf:type owl:Restriction ;
+      owl:onProperty :title ;
+      owl:minCardinality "1"^^xsd:nonNegativeInteger
+    ] ,
+    [ rdf:type owl:Restriction ;
+      owl:onProperty :publicationDate ;
+      owl:cardinality "1"^^xsd:nonNegativeInteger
+    ] .

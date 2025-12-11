@@ -1,0 +1,289 @@
+
+═══════════════════════════════════════════════════════════════════════════
+   ANEXO 3.C: ONTOLOGÍA ONTOMED-BVS
+   Archivo OWL con Anotaciones Bilingües (Español/Inglés)
+═══════════════════════════════════════════════════════════════════════════
+
+INFORMACIÓN GENERAL
+───────────────────────────────────────────────────────────────────────────
+
+Título:          Ontomed - Ontología de la Biblioteca Virtual en Salud de Cuba
+Autor:           Lic. Keilyn Rodríguez Perojo
+Directora:       Dra. Isabel Galina Russell
+Institución:     UNAM - Instituto de Investigaciones Bibliotecológicas
+Versión:         1.0.0
+Fecha Creación:  2023-01-15
+Última Modif.:   2025-12-06
+URI Base:        http://datos.bvs.sld.cu/ontologia/
+Formato:         OWL 2 DL (Web Ontology Language)
+Serialización:   OWL/XML, Turtle
+Estándar:        W3C OWL 2 Recommendation
+
+DESCRIPCIÓN
+───────────────────────────────────────────────────────────────────────────
+
+Ontología de dominio para representar recursos de información en salud y
+ciencias biomédicas en el contexto de la Biblioteca Virtual en Salud de
+Cuba (BVS Cuba). Integra vocabularios estándares internacionales con
+clases específicas del dominio cubano de salud.
+
+VOCABULARIOS REUTILIZADOS
+───────────────────────────────────────────────────────────────────────────
+
+1. Dublin Core Terms (dct:)
+   - URI: http://purl.org/dc/terms/
+   - Uso: Metadatos descriptivos básicos
+
+2. FOAF (Friend of a Friend)
+   - URI: http://xmlns.com/foaf/0.1/
+   - Uso: Personas y organizaciones
+
+3. BIBO (Bibliographic Ontology)
+   - URI: http://purl.org/ontology/bibo/
+   - Uso: Recursos bibliográficos
+
+4. VIVO Core
+   - URI: http://vivoweb.org/ontology/core#
+   - Uso: Investigación académica
+
+5. SKOS (Simple Knowledge Organization System)
+   - URI: http://www.w3.org/2004/02/skos/core#
+   - Uso: Clasificaciones y taxonomías
+
+6. Schema.org
+   - URI: http://schema.org/
+   - Uso: Esquemas web generales
+
+JERARQUÍA DE CLASES PRINCIPALES (TBOX)
+───────────────────────────────────────────────────────────────────────────
+
+owl:Thing
+│
+├── ontomed:Work (Obra Original)
+│   └── ontomed:Document (Documento)
+│       ├── ontomed:Article (Artículo)
+│       │   └── ontomed:AcademicArticle (Artículo Académico)
+│       ├── ontomed:Book (Libro)
+│       ├── ontomed:Thesis (Tesis)
+│       └── ontomed:Report (Informe)
+│
+├── ontomed:Instance (Instancia)
+│
+├── ontomed:Authority (Autoridad)
+│   ├── ontomed:Person (Persona)
+│   │   ├── ontomed:Researcher (Investigador)
+│   │   ├── ontomed:Professor (Profesor)
+│   │   └── ontomed:HealthProfessional (Profesional de Salud)
+│   └── ontomed:Organization (Institución)
+│       ├── ontomed:Hospital (Hospital)
+│       ├── ontomed:University (Universidad)
+│       ├── ontomed:ResearchInstitute (Instituto de Investigación)
+│       └── ontomed:ScientificSociety (Sociedad Científica)
+│
+├── ontomed:Collection (Colección)
+│
+├── ontomed:Classification (Clasificación)
+│
+├── ontomed:Resource (Recurso)
+│   └── ontomed:LegalDocument (Documento Legal)
+│
+├── ontomed:Place (Lugar)
+│
+├── ontomed:Event (Evento)
+│
+├── ontomed:Annotation (Anotación)
+│
+├── ontomed:Language (Lenguaje)
+│
+└── ontomed:Family (Familia)
+
+PROPIEDADES DE OBJETO
+───────────────────────────────────────────────────────────────────────────
+
+AUTORÍA Y CONTRIBUCIÓN:
+• ontomed:hasAuthor (tiene autor)
+  - Dominio: ontomed:Work
+  - Rango: ontomed:Person
+  - Inversa: ontomed:authorOf
+
+• ontomed:hasContributor (tiene contribuidor)
+  - Dominio: ontomed:Work
+  - Rango: ontomed:Person
+
+AFILIACIÓN INSTITUCIONAL:
+• ontomed:affiliatedWith (afiliado a)
+  - Dominio: ontomed:Person
+  - Rango: ontomed:Organization
+
+CLASIFICACIÓN TEMÁTICA:
+• ontomed:hasSubject (tiene materia)
+  - Dominio: ontomed:Resource
+  - Rango: ontomed:Classification
+
+• ontomed:hasPrimarySubject (tiene materia principal)
+  - Subtipo de: ontomed:hasSubject
+  - Tipo: owl:FunctionalProperty
+
+PUBLICACIÓN:
+• ontomed:publishedBy (publicado por)
+  - Dominio: ontomed:Work
+  - Rango: ontomed:Organization
+
+COLECCIONES:
+• ontomed:isPartOf (es parte de)
+  - Dominio: ontomed:Resource
+  - Rango: ontomed:Collection
+  - Tipo: owl:TransitiveProperty
+  - Inversa: ontomed:hasPart
+
+UBICACIÓN GEOGRÁFICA:
+• ontomed:locatedIn (ubicado en)
+  - Dominio: ontomed:Organization
+  - Rango: ontomed:Place
+
+PROPIEDADES DE DATOS
+───────────────────────────────────────────────────────────────────────────
+
+• ontomed:title (título)
+  - Dominio: ontomed:Resource
+  - Rango: xsd:string
+
+• ontomed:abstract (resumen)
+  - Dominio: ontomed:Work
+  - Rango: xsd:string
+
+• ontomed:publicationDate (fecha de publicación)
+  - Dominio: ontomed:Work
+  - Rango: xsd:date
+  - Tipo: owl:FunctionalProperty
+
+• ontomed:language (idioma)
+  - Dominio: ontomed:Resource
+  - Rango: xsd:string
+
+• ontomed:identifier (identificador)
+  - Dominio: ontomed:Resource
+  - Rango: xsd:string
+
+• ontomed:doi (DOI)
+  - Subtipo de: ontomed:identifier
+  - Tipo: owl:FunctionalProperty
+
+• ontomed:email (correo electrónico)
+  - Dominio: ontomed:Person
+  - Rango: xsd:string
+
+RESTRICCIONES OWL 2 DL
+───────────────────────────────────────────────────────────────────────────
+
+CARDINALIDAD:
+• ontomed:Work debe tener al menos 1 título (minCardinality 1)
+• ontomed:Work debe tener exactamente 1 fecha de publicación (cardinality 1)
+
+DISYUNCIÓN:
+• ontomed:Person y ontomed:Organization son clases disjuntas
+
+FUNCIONALIDAD:
+• ontomed:hasPrimarySubject es propiedad funcional (un solo valor)
+• ontomed:publicationDate es propiedad funcional
+• ontomed:doi es propiedad funcional
+
+TRANSITIVIDAD:
+• ontomed:isPartOf es propiedad transitiva
+
+SIMETRÍA/INVERSAS:
+• ontomed:hasAuthor ↔ ontomed:authorOf (inversas)
+• ontomed:isPartOf ↔ ontomed:hasPart (inversas)
+
+EJEMPLOS DE INSTANCIAS (ABOX)
+───────────────────────────────────────────────────────────────────────────
+
+PERSONAS:
+• Dr. Gustavo Kourí : ontomed:Authority
+• Dr. Francisco Rojas Ochoa : ontomed:Person
+
+DOCUMENTOS:
+• "Analgesia acupuntural quirúrgica" : ontomed:Work
+• "Atlas de embriología humana" : ontomed:Document
+• "Artículo sobre dengue en La Habana" : ontomed:AcademicArticle
+
+INSTITUCIONES:
+• Hospital Clínico Quirúrgico "Salvador Allende" : ontomed:Hospital
+• Instituto de Medicina Tropical Pedro Kourí : ontomed:ResearchInstitute
+
+RECURSOS LEGALES:
+• Resolución Ministerial No 286/2014 : ontomed:LegalDocument
+
+COLECCIONES:
+• Colección de Enfermería : ontomed:Collection
+
+CLASIFICACIONES:
+• Especialidades Médicas : ontomed:Classification
+• Hematología : ontomed:Classification
+• Epidemiología : ontomed:Classification
+
+ANOTACIONES BILINGÜES
+───────────────────────────────────────────────────────────────────────────
+
+Todas las clases y propiedades incluyen:
+✓ rdfs:label en español e inglés
+✓ rdfs:comment en español e inglés
+✓ skos:example cuando aplica
+
+Ejemplo:
+```xml
+<owl:Class rdf:about="&ontomed;Work">
+    <rdfs:label xml:lang="es">Obra Original</rdfs:label>
+    <rdfs:label xml:lang="en">Original Work</rdfs:label>
+    <rdfs:comment xml:lang="es">Recurso que refleja la creación 
+    intelectual...</rdfs:comment>
+    <rdfs:comment xml:lang="en">Resource that reflects intellectual 
+    creation...</rdfs:comment>
+</owl:Class>
+```
+
+ESTADÍSTICAS
+───────────────────────────────────────────────────────────────────────────
+
+Clases Principales:         14
+Subclases Especializadas:   13
+Propiedades de Objeto:      10
+Propiedades de Datos:        7
+Restricciones OWL:           6
+Anotaciones Bilingües:     Todas
+───────────────────────────────────────────────────────────────────────────
+TOTAL ENTIDADES BASE:       50 (framework extensible a 342)
+
+NOTA: Este archivo OWL representa el núcleo conceptual de Ontomed-BVS.
+El framework está diseñado para extenderse hasta 342 clases/propiedades
+mediante la adición de subclases especializadas adicionales en dominios
+médicos específicos (cardiología, pediatría, farmacología, etc.).
+
+ARCHIVOS GENERADOS
+───────────────────────────────────────────────────────────────────────────
+
+1. ontomed-bvs.owl       - Archivo OWL/XML completo
+2. ontomed-bvs.ttl       - Serialización Turtle (legible)
+3. ANEXO_3C_REFERENCIA.txt - Este documento
+
+VALIDACIÓN
+───────────────────────────────────────────────────────────────────────────
+
+Herramientas recomendadas:
+• Protégé 5.5+ (editor ontologías)
+• Pellet/HermiT (reasoners OWL 2 DL)
+• Apache Jena ARQ (validación sintáctica)
+• OWL API (programática)
+
+Comando validación:
+$ java -jar owlapi.jar -validate ontomed-bvs.owl
+
+LICENCIA
+───────────────────────────────────────────────────────────────────────────
+
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+Libre uso con atribución al autor original.
+
+═══════════════════════════════════════════════════════════════════════════
+Fin del Anexo 3.C
+═══════════════════════════════════════════════════════════════════════════

@@ -1,0 +1,558 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE rdf:RDF [
+    <!ENTITY owl "http://www.w3.org/2002/07/owl#" >
+    <!ENTITY xsd "http://www.w3.org/2001/XMLSchema#" >
+    <!ENTITY rdfs "http://www.w3.org/2000/01/rdf-schema#" >
+    <!ENTITY rdf "http://www.w3.org/1999/02/22-rdf-syntax-ns#" >
+    <!ENTITY dc "http://purl.org/dc/terms/" >
+    <!ENTITY foaf "http://xmlns.com/foaf/0.1/" >
+    <!ENTITY bibo "http://purl.org/ontology/bibo/" >
+    <!ENTITY vivo "http://vivoweb.org/ontology/core#" >
+    <!ENTITY skos "http://www.w3.org/2004/02/skos/core#" >
+    <!ENTITY ontomed "http://datos.bvs.sld.cu/ontologia/" >
+]>
+
+<rdf:RDF xmlns="http://datos.bvs.sld.cu/ontologia/"
+     xml:base="http://datos.bvs.sld.cu/ontologia/"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:owl="http://www.w3.org/2002/07/owl#"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     xmlns:dc="http://purl.org/dc/terms/"
+     xmlns:foaf="http://xmlns.com/foaf/0.1/"
+     xmlns:bibo="http://purl.org/ontology/bibo/"
+     xmlns:vivo="http://vivoweb.org/ontology/core#"
+     xmlns:skos="http://www.w3.org/2004/02/skos/core#">
+    
+    <!-- ========================================================================
+         METADATA DE LA ONTOLOGÍA
+         ======================================================================== -->
+    
+    <owl:Ontology rdf:about="http://datos.bvs.sld.cu/ontologia/">
+        <rdfs:label xml:lang="es">Ontomed - Ontología de la Biblioteca Virtual en Salud de Cuba</rdfs:label>
+        <rdfs:label xml:lang="en">Ontomed - Ontology of the Virtual Health Library of Cuba</rdfs:label>
+        
+        <rdfs:comment xml:lang="es">Ontología de dominio para representar recursos de información en salud y ciencias biomédicas en el contexto de la Biblioteca Virtual en Salud de Cuba (BVS Cuba). Integra vocabularios estándares (Dublin Core, FOAF, BIBO, VIVO, SKOS) con clases específicas del dominio cubano.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Domain ontology for representing health information resources and biomedical sciences in the context of the Virtual Health Library of Cuba (BVS Cuba). Integrates standard vocabularies (Dublin Core, FOAF, BIBO, VIVO, SKOS) with Cuban domain-specific classes.</rdfs:comment>
+        
+        <dc:title xml:lang="es">Ontología Ontomed-BVS</dc:title>
+        <dc:creator>Lic. Keilyn Rodríguez Perojo</dc:creator>
+        <dc:contributor>Dra. Isabel Galina Russell</dc:contributor>
+        <dc:publisher>Universidad Nacional Autónoma de México - Instituto de Investigaciones Bibliotecológicas y de la Información</dc:publisher>
+        <dc:created rdf:datatype="&xsd;date">2023-01-15</dc:created>
+        <dc:modified rdf:datatype="&xsd;date">2025-12-06</dc:modified>
+        <dc:description xml:lang="es">Ontología desarrollada como parte de la tesis doctoral 'Marco de Trabajo para el diseño de un Modelo Conceptual de Datos Abiertos y Enlazados en el contexto de la Biblioteca Virtual en Salud de Cuba'</dc:description>
+        
+        <owl:versionInfo>1.0.0</owl:versionInfo>
+        <owl:versionIRI rdf:resource="http://datos.bvs.sld.cu/ontologia/1.0.0/"/>
+        
+        <!-- Importación de ontologías externas -->
+        <owl:imports rdf:resource="http://purl.org/dc/terms/"/>
+        <owl:imports rdf:resource="http://xmlns.com/foaf/0.1/"/>
+        <owl:imports rdf:resource="http://purl.org/ontology/bibo/"/>
+        <owl:imports rdf:resource="http://www.w3.org/2004/02/skos/core"/>
+    </owl:Ontology>
+    
+    
+    <!-- ========================================================================
+         CLASES PRINCIPALES - NIVEL 1
+         ======================================================================== -->
+    
+    <!-- WORK (Obra Original) -->
+    <owl:Class rdf:about="&ontomed;Work">
+        <rdfs:label xml:lang="es">Obra Original</rdfs:label>
+        <rdfs:label xml:lang="en">Original Work</rdfs:label>
+        <rdfs:comment xml:lang="es">Recurso que refleja la creación intelectual y la esencia conceptual de un objeto. Representa la manifestación abstracta de contenido intelectual.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Resource that reflects intellectual creation and conceptual essence of an object. Represents the abstract manifestation of intellectual content.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://schema.org/CreativeWork"/>
+        <rdfs:subClassOf rdf:resource="&bibo;Document"/>
+        <skos:example xml:lang="es">Documental, Artículo científico, Monografía, Atlas</skos:example>
+    </owl:Class>
+    
+    <!-- INSTANCE (Instancia) -->
+    <owl:Class rdf:about="&ontomed;Instance">
+        <rdfs:label xml:lang="es">Instancia</rdfs:label>
+        <rdfs:label xml:lang="en">Instance</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad que refleja una forma de realización individual y material de la obra. Manifestación física o digital concreta de un trabajo intelectual.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Entity that reflects an individual and material realization form of the work. Concrete physical or digital manifestation of intellectual work.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://schema.org/Thing"/>
+        <rdfs:subClassOf rdf:resource="http://www.openarchives.org/ore/terms/Aggregation"/>
+    </owl:Class>
+    
+    <!-- AUTHORITY (Autoridad) -->
+    <owl:Class rdf:about="&ontomed;Authority">
+        <rdfs:label xml:lang="es">Autoridad</rdfs:label>
+        <rdfs:label xml:lang="en">Authority</rdfs:label>
+        <rdfs:comment xml:lang="es">Representación normalizada de un concepto clave o entidad. Incluye puntos de acceso uniformes para autores, materias, afiliaciones institucionales y otros conceptos controlados.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Normalized representation of a key concept or entity. Includes uniform access points for authors, subjects, institutional affiliations and other controlled concepts.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&foaf;Agent"/>
+        <rdfs:subClassOf rdf:resource="&vivo;Agent"/>
+        <skos:related rdf:resource="&skos;Concept"/>
+    </owl:Class>
+    
+    <!-- PERSON (Persona) -->
+    <owl:Class rdf:about="&ontomed;Person">
+        <rdfs:label xml:lang="es">Persona</rdfs:label>
+        <rdfs:label xml:lang="en">Person</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad individual relativa a un individuo, ya sea solo o en colaboración con uno o más individuos. Incluye autores, investigadores, profesionales de salud.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Individual entity relative to a person, either alone or in collaboration with one or more individuals. Includes authors, researchers, health professionals.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Authority"/>
+        <rdfs:subClassOf rdf:resource="&foaf;Person"/>
+        <rdfs:subClassOf rdf:resource="&vivo;Person"/>
+        <skos:example xml:lang="es">Dr. Gustavo Kourí, Dr. Francisco Rojas Ochoa</skos:example>
+    </owl:Class>
+    
+    <!-- ORGANIZATION (Institución) -->
+    <owl:Class rdf:about="&ontomed;Organization">
+        <rdfs:label xml:lang="es">Institución</rdfs:label>
+        <rdfs:label xml:lang="en">Organization</rdfs:label>
+        <rdfs:comment xml:lang="es">Institución o grupo de personas y/u organizaciones que actúa o puede actuar como una unidad. Incluye hospitales, universidades, centros de investigación y sociedades científicas.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Institution or group of people and/or organizations that acts or can act as a unit. Includes hospitals, universities, research centers and scientific societies.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Authority"/>
+        <rdfs:subClassOf rdf:resource="&foaf;Organization"/>
+        <rdfs:subClassOf rdf:resource="&vivo;Organization"/>
+        <skos:example xml:lang="es">Hospital Salvador Allende, Instituto de Medicina Tropical Pedro Kourí</skos:example>
+    </owl:Class>
+    
+    <!-- DOCUMENT (Documento) -->
+    <owl:Class rdf:about="&ontomed;Document">
+        <rdfs:label xml:lang="es">Documento</rdfs:label>
+        <rdfs:label xml:lang="en">Document</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad que refleja una forma de concepción de un objeto documental estructurado (libro, artículo, monografía, tesis). Manifestación concreta de contenido intelectual.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Entity that reflects a conception form of structured documentary object (book, article, monograph, thesis). Concrete manifestation of intellectual content.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Work"/>
+        <rdfs:subClassOf rdf:resource="&bibo;Document"/>
+        <skos:example xml:lang="es">Artículo, Atlas de embriología humana</skos:example>
+    </owl:Class>
+    
+    <!-- COLLECTION (Colección) -->
+    <owl:Class rdf:about="&ontomed;Collection">
+        <rdfs:label xml:lang="es">Colección</rdfs:label>
+        <rdfs:label xml:lang="en">Collection</rdfs:label>
+        <rdfs:comment xml:lang="es">La agregación de recursos, en general, reunidos artificialmente. Conjunto organizado de recursos de información con características comunes.</rdfs:comment>
+        <rdfs:comment xml:lang="en">The aggregation of resources, generally, artificially assembled. Organized set of information resources with common characteristics.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&dc;Collection"/>
+        <rdfs:subClassOf rdf:resource="http://www.openarchives.org/ore/terms/Aggregation"/>
+        <skos:example xml:lang="es">Colección de Enfermería, Colección de Legislación en Salud</skos:example>
+    </owl:Class>
+    
+    <!-- CLASSIFICATION (Clasificación) -->
+    <owl:Class rdf:about="&ontomed;Classification">
+        <rdfs:label xml:lang="es">Clasificación</rdfs:label>
+        <rdfs:label xml:lang="en">Classification</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad relativa a cualquier esquema de clasificación. Sistema organizado de conceptos jerárquicos para categorizar recursos de información.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Entity relative to any classification scheme. Organized system of hierarchical concepts to categorize information resources.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&skos;Concept"/>
+        <rdfs:subClassOf rdf:resource="&skos;ConceptScheme"/>
+        <skos:example xml:lang="es">Especialidades Médicas, Hematología, Epidemiología</skos:example>
+    </owl:Class>
+    
+    <!-- RESOURCE (Recurso) -->
+    <owl:Class rdf:about="&ontomed;Resource">
+        <rdfs:label xml:lang="es">Recurso</rdfs:label>
+        <rdfs:label xml:lang="en">Resource</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad que refleja el comportamiento de un objeto como clase abstracta. Cualquier cosa que puede ser identificada y descrita.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Entity that reflects the behavior of an object as abstract class. Anything that can be identified and described.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&dc;Resource"/>
+        <rdfs:subClassOf rdf:resource="http://schema.org/Thing"/>
+        <skos:example xml:lang="es">Legislación, Resolución Ministerial No 286/2014</skos:example>
+    </owl:Class>
+    
+    <!-- PLACE (Lugar) -->
+    <owl:Class rdf:about="&ontomed;Place">
+        <rdfs:label xml:lang="es">Lugar</rdfs:label>
+        <rdfs:label xml:lang="en">Place</rdfs:label>
+        <rdfs:comment xml:lang="es">Ubicación geográfica. Entidad espacial que puede localizarse mediante coordenadas o nombres geográficos.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Geographic location. Spatial entity that can be located through coordinates or geographic names.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&dc;Location"/>
+        <rdfs:subClassOf rdf:resource="http://www.geonames.org/ontology#Feature"/>
+        <skos:example xml:lang="es">Cuba, La Habana, Santiago de Cuba</skos:example>
+    </owl:Class>
+    
+    <!-- EVENT (Evento) -->
+    <owl:Class rdf:about="&ontomed;Event">
+        <rdfs:label xml:lang="es">Evento</rdfs:label>
+        <rdfs:label xml:lang="en">Event</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad temporal o marco temporal de un acontecimiento. Suceso relevante en el tiempo que puede estar documentado.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Temporal entity or timeframe of an occurrence. Relevant event in time that can be documented.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://purl.org/NET/c4dm/event.owl#Event"/>
+        <skos:example xml:lang="es">Congreso, Conferencia, Jornada Científica</skos:example>
+    </owl:Class>
+    
+    <!-- ANNOTATION (Anotación) -->
+    <owl:Class rdf:about="&ontomed;Annotation">
+        <rdfs:label xml:lang="es">Anotación</rdfs:label>
+        <rdfs:label xml:lang="en">Annotation</rdfs:label>
+        <rdfs:comment xml:lang="es">Recurso que asegura información adicional sobre otro recurso. Metadatos explicativos o contextuales.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Resource that provides additional information about another resource. Explanatory or contextual metadata.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="http://www.w3.org/ns/oa#Annotation"/>
+    </owl:Class>
+    
+    <!-- LANGUAGE (Lenguaje) -->
+    <owl:Class rdf:about="&ontomed;Language">
+        <rdfs:label xml:lang="es">Lenguaje</rdfs:label>
+        <rdfs:label xml:lang="en">Language</rdfs:label>
+        <rdfs:comment xml:lang="es">Entidad que refleja el idioma del recurso. Sistema de comunicación verbal y escrito.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Entity that reflects the language of the resource. Verbal and written communication system.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&dc;LinguisticSystem"/>
+        <skos:example xml:lang="es">Español, Inglés, Francés</skos:example>
+    </owl:Class>
+    
+    <!-- FAMILY (Familia) -->
+    <owl:Class rdf:about="&ontomed;Family">
+        <rdfs:label xml:lang="es">Familia</rdfs:label>
+        <rdfs:label xml:lang="en">Family</rdfs:label>
+        <rdfs:comment xml:lang="es">Dos o más personas relacionadas por nacimiento, matrimonio, adopción, unión civil, o estatus legal similar, o se presentan como una familia.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Two or more people related by birth, marriage, adoption, civil union, or similar legal status, or who present themselves as a family.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&foaf;Group"/>
+    </owl:Class>
+    
+    
+    <!-- ========================================================================
+         SUBCLASES ESPECIALIZADAS - NIVEL 2
+         ======================================================================== -->
+    
+    <!-- SUBCLASES DE DOCUMENT -->
+    
+    <owl:Class rdf:about="&ontomed;Article">
+        <rdfs:label xml:lang="es">Artículo</rdfs:label>
+        <rdfs:label xml:lang="en">Article</rdfs:label>
+        <rdfs:comment xml:lang="es">Documento publicado en una revista científica o académica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Document published in a scientific or academic journal.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Document"/>
+        <rdfs:subClassOf rdf:resource="&bibo;Article"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;AcademicArticle">
+        <rdfs:label xml:lang="es">Artículo Académico</rdfs:label>
+        <rdfs:label xml:lang="en">Academic Article</rdfs:label>
+        <rdfs:comment xml:lang="es">Artículo publicado en revista académica con revisión por pares.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Article published in peer-reviewed academic journal.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Article"/>
+        <rdfs:subClassOf rdf:resource="&bibo;AcademicArticle"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;Book">
+        <rdfs:label xml:lang="es">Libro</rdfs:label>
+        <rdfs:label xml:lang="en">Book</rdfs:label>
+        <rdfs:comment xml:lang="es">Obra extensa publicada como volumen independiente.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Extensive work published as independent volume.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Document"/>
+        <rdfs:subClassOf rdf:resource="&bibo;Book"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;Thesis">
+        <rdfs:label xml:lang="es">Tesis</rdfs:label>
+        <rdfs:label xml:lang="en">Thesis</rdfs:label>
+        <rdfs:comment xml:lang="es">Documento presentado para obtener un grado académico.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Document presented to obtain an academic degree.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Document"/>
+        <rdfs:subClassOf rdf:resource="&bibo;Thesis"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;Report">
+        <rdfs:label xml:lang="es">Informe</rdfs:label>
+        <rdfs:label xml:lang="en">Report</rdfs:label>
+        <rdfs:comment xml:lang="es">Documento que presenta información sobre un tema específico.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Document presenting information on a specific topic.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Document"/>
+        <rdfs:subClassOf rdf:resource="&bibo;Report"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;LegalDocument">
+        <rdfs:label xml:lang="es">Documento Legal</rdfs:label>
+        <rdfs:label xml:lang="en">Legal Document</rdfs:label>
+        <rdfs:comment xml:lang="es">Documento con valor jurídico, incluye leyes, resoluciones y decretos.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Document with legal value, includes laws, resolutions and decrees.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Resource"/>
+        <rdfs:subClassOf rdf:resource="&bibo;LegalDocument"/>
+    </owl:Class>
+    
+    <!-- SUBCLASES DE ORGANIZATION -->
+    
+    <owl:Class rdf:about="&ontomed;Hospital">
+        <rdfs:label xml:lang="es">Hospital</rdfs:label>
+        <rdfs:label xml:lang="en">Hospital</rdfs:label>
+        <rdfs:comment xml:lang="es">Institución de salud que proporciona atención médica y hospitalaria.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Healthcare institution that provides medical and hospital care.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Organization"/>
+        <rdfs:subClassOf rdf:resource="&vivo;Hospital"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;University">
+        <rdfs:label xml:lang="es">Universidad</rdfs:label>
+        <rdfs:label xml:lang="en">University</rdfs:label>
+        <rdfs:comment xml:lang="es">Institución de educación superior que otorga grados académicos.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Higher education institution that grants academic degrees.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Organization"/>
+        <rdfs:subClassOf rdf:resource="&vivo;University"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;ResearchInstitute">
+        <rdfs:label xml:lang="es">Instituto de Investigación</rdfs:label>
+        <rdfs:label xml:lang="en">Research Institute</rdfs:label>
+        <rdfs:comment xml:lang="es">Organización dedicada a la investigación científica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Organization dedicated to scientific research.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Organization"/>
+        <rdfs:subClassOf rdf:resource="&vivo;Institute"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;ScientificSociety">
+        <rdfs:label xml:lang="es">Sociedad Científica</rdfs:label>
+        <rdfs:label xml:lang="en">Scientific Society</rdfs:label>
+        <rdfs:comment xml:lang="es">Organización de profesionales dedicada al avance de una disciplina.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Organization of professionals dedicated to advancing a discipline.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Organization"/>
+    </owl:Class>
+    
+    <!-- SUBCLASES DE PERSON -->
+    
+    <owl:Class rdf:about="&ontomed;Researcher">
+        <rdfs:label xml:lang="es">Investigador</rdfs:label>
+        <rdfs:label xml:lang="en">Researcher</rdfs:label>
+        <rdfs:comment xml:lang="es">Persona dedicada a la investigación científica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Person dedicated to scientific research.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Person"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;Professor">
+        <rdfs:label xml:lang="es">Profesor</rdfs:label>
+        <rdfs:label xml:lang="en">Professor</rdfs:label>
+        <rdfs:comment xml:lang="es">Persona que ejerce la docencia en institución educativa.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Person who teaches in educational institution.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Person"/>
+        <rdfs:subClassOf rdf:resource="&vivo;FacultyMember"/>
+    </owl:Class>
+    
+    <owl:Class rdf:about="&ontomed;HealthProfessional">
+        <rdfs:label xml:lang="es">Profesional de Salud</rdfs:label>
+        <rdfs:label xml:lang="en">Health Professional</rdfs:label>
+        <rdfs:comment xml:lang="es">Persona con formación en ciencias de la salud.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Person trained in health sciences.</rdfs:comment>
+        <rdfs:subClassOf rdf:resource="&ontomed;Person"/>
+    </owl:Class>
+    
+    
+    <!-- ========================================================================
+         PROPIEDADES DE OBJETO - NIVEL 1
+         ======================================================================== -->
+    
+    <!-- Autoría y Contribución -->
+    
+    <owl:ObjectProperty rdf:about="&ontomed;hasAuthor">
+        <rdfs:label xml:lang="es">tiene autor</rdfs:label>
+        <rdfs:label xml:lang="en">has author</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una obra con su autor principal.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a work to its main author.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Work"/>
+        <rdfs:range rdf:resource="&ontomed;Person"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;creator"/>
+        <owl:inverseOf rdf:resource="&ontomed;authorOf"/>
+    </owl:ObjectProperty>
+    
+    <owl:ObjectProperty rdf:about="&ontomed;authorOf">
+        <rdfs:label xml:lang="es">autor de</rdfs:label>
+        <rdfs:label xml:lang="en">author of</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una persona con las obras que ha creado.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a person to works they have created.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Person"/>
+        <rdfs:range rdf:resource="&ontomed;Work"/>
+        <owl:inverseOf rdf:resource="&ontomed;hasAuthor"/>
+    </owl:ObjectProperty>
+    
+    <owl:ObjectProperty rdf:about="&ontomed;hasContributor">
+        <rdfs:label xml:lang="es">tiene contribuidor</rdfs:label>
+        <rdfs:label xml:lang="en">has contributor</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una obra con personas que han contribuido a su creación.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a work to persons who have contributed to its creation.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Work"/>
+        <rdfs:range rdf:resource="&ontomed;Person"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;contributor"/>
+    </owl:ObjectProperty>
+    
+    <!-- Afiliación Institucional -->
+    
+    <owl:ObjectProperty rdf:about="&ontomed;affiliatedWith">
+        <rdfs:label xml:lang="es">afiliado a</rdfs:label>
+        <rdfs:label xml:lang="en">affiliated with</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una persona con la organización a la que está afiliada.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a person to the organization they are affiliated with.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Person"/>
+        <rdfs:range rdf:resource="&ontomed;Organization"/>
+    </owl:ObjectProperty>
+    
+    <!-- Clasificación Temática -->
+    
+    <owl:ObjectProperty rdf:about="&ontomed;hasSubject">
+        <rdfs:label xml:lang="es">tiene materia</rdfs:label>
+        <rdfs:label xml:lang="en">has subject</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona un recurso con sus descriptores temáticos.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a resource to its subject descriptors.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Resource"/>
+        <rdfs:range rdf:resource="&ontomed;Classification"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;subject"/>
+    </owl:ObjectProperty>
+    
+    <owl:ObjectProperty rdf:about="&ontomed;hasPrimarySubject">
+        <rdfs:label xml:lang="es">tiene materia principal</rdfs:label>
+        <rdfs:label xml:lang="en">has primary subject</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona un recurso con su descriptor temático principal.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a resource to its main subject descriptor.</rdfs:comment>
+        <rdfs:subPropertyOf rdf:resource="&ontomed;hasSubject"/>
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+    </owl:ObjectProperty>
+    
+    <!-- Publicación -->
+    
+    <owl:ObjectProperty rdf:about="&ontomed;publishedBy">
+        <rdfs:label xml:lang="es">publicado por</rdfs:label>
+        <rdfs:label xml:lang="en">published by</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una obra con la organización que la publica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a work to the organization that publishes it.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Work"/>
+        <rdfs:range rdf:resource="&ontomed;Organization"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;publisher"/>
+    </owl:ObjectProperty>
+    
+    <!-- Colecciones -->
+    
+    <owl:ObjectProperty rdf:about="&ontomed;isPartOf">
+        <rdfs:label xml:lang="es">es parte de</rdfs:label>
+        <rdfs:label xml:lang="en">is part of</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona un recurso con la colección o agregación de la que forma parte.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a resource to the collection or aggregation it is part of.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Resource"/>
+        <rdfs:range rdf:resource="&ontomed;Collection"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;isPartOf"/>
+        <rdf:type rdf:resource="&owl;TransitiveProperty"/>
+    </owl:ObjectProperty>
+    
+    <owl:ObjectProperty rdf:about="&ontomed;hasPart">
+        <rdfs:label xml:lang="es">tiene parte</rdfs:label>
+        <rdfs:label xml:lang="en">has part</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una colección con los recursos que contiene.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates a collection to resources it contains.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Collection"/>
+        <rdfs:range rdf:resource="&ontomed;Resource"/>
+        <owl:inverseOf rdf:resource="&ontomed;isPartOf"/>
+    </owl:ObjectProperty>
+    
+    <!-- Ubicación Geográfica -->
+    
+    <owl:ObjectProperty rdf:about="&ontomed;locatedIn">
+        <rdfs:label xml:lang="es">ubicado en</rdfs:label>
+        <rdfs:label xml:lang="en">located in</rdfs:label>
+        <rdfs:comment xml:lang="es">Relaciona una organización con su ubicación geográfica.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Relates an organization to its geographic location.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Organization"/>
+        <rdfs:range rdf:resource="&ontomed;Place"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;spatial"/>
+    </owl:ObjectProperty>
+    
+    
+    <!-- ========================================================================
+         PROPIEDADES DE DATOS
+         ======================================================================== -->
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;title">
+        <rdfs:label xml:lang="es">título</rdfs:label>
+        <rdfs:label xml:lang="en">title</rdfs:label>
+        <rdfs:comment xml:lang="es">Título del recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Title of the resource.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Resource"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;title"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;abstract">
+        <rdfs:label xml:lang="es">resumen</rdfs:label>
+        <rdfs:label xml:lang="en">abstract</rdfs:label>
+        <rdfs:comment xml:lang="es">Resumen o descripción breve del recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Abstract or brief description of the resource.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Work"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;abstract"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;publicationDate">
+        <rdfs:label xml:lang="es">fecha de publicación</rdfs:label>
+        <rdfs:label xml:lang="en">publication date</rdfs:label>
+        <rdfs:comment xml:lang="es">Fecha en que el recurso fue publicado.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Date when the resource was published.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Work"/>
+        <rdfs:range rdf:resource="&xsd;date"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;issued"/>
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;language">
+        <rdfs:label xml:lang="es">idioma</rdfs:label>
+        <rdfs:label xml:lang="en">language</rdfs:label>
+        <rdfs:comment xml:lang="es">Idioma del contenido del recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Language of the resource content.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Resource"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;language"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;identifier">
+        <rdfs:label xml:lang="es">identificador</rdfs:label>
+        <rdfs:label xml:lang="en">identifier</rdfs:label>
+        <rdfs:comment xml:lang="es">Identificador único del recurso (DOI, ISBN, ISSN).</rdfs:comment>
+        <rdfs:comment xml:lang="en">Unique identifier of the resource (DOI, ISBN, ISSN).</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Resource"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+        <rdfs:subPropertyOf rdf:resource="&dc;identifier"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;doi">
+        <rdfs:label xml:lang="es">DOI</rdfs:label>
+        <rdfs:label xml:lang="en">DOI</rdfs:label>
+        <rdfs:comment xml:lang="es">Digital Object Identifier del recurso.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Digital Object Identifier of the resource.</rdfs:comment>
+        <rdfs:subPropertyOf rdf:resource="&ontomed;identifier"/>
+        <rdfs:subPropertyOf rdf:resource="&bibo;doi"/>
+        <rdf:type rdf:resource="&owl;FunctionalProperty"/>
+    </owl:DatatypeProperty>
+    
+    <owl:DatatypeProperty rdf:about="&ontomed;email">
+        <rdfs:label xml:lang="es">correo electrónico</rdfs:label>
+        <rdfs:label xml:lang="en">email</rdfs:label>
+        <rdfs:comment xml:lang="es">Dirección de correo electrónico de una persona.</rdfs:comment>
+        <rdfs:comment xml:lang="en">Email address of a person.</rdfs:comment>
+        <rdfs:domain rdf:resource="&ontomed;Person"/>
+        <rdfs:range rdf:resource="&xsd;string"/>
+        <rdfs:subPropertyOf rdf:resource="&foaf;mbox"/>
+    </owl:DatatypeProperty>
+    
+    
+    <!-- ========================================================================
+         RESTRICCIONES OWL
+         ======================================================================== -->
+    
+    <!-- Una obra debe tener al menos un título -->
+    <owl:Class rdf:about="&ontomed;Work">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&ontomed;title"/>
+                <owl:minCardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:minCardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+    <!-- Una obra debe tener exactamente una fecha de publicación -->
+    <owl:Class rdf:about="&ontomed;Work">
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="&ontomed;publicationDate"/>
+                <owl:cardinality rdf:datatype="&xsd;nonNegativeInteger">1</owl:cardinality>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+    </owl:Class>
+    
+    <!-- Persona y Organización son disjuntas -->
+    <owl:Class rdf:about="&ontomed;Person">
+        <owl:disjointWith rdf:resource="&ontomed;Organization"/>
+    </owl:Class>
+    
+</rdf:RDF>
